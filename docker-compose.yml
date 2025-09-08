@@ -1,0 +1,12 @@
+services:
+  sysinfo-api:
+    build: .
+    container_name: sysinfo-api
+    ports:
+      - "8889:8889"
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    external: true
