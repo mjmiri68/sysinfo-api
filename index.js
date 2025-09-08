@@ -16,20 +16,29 @@ app.get("/api/stats", async (req, res) => {
 
     res.json({
       cpu: {
-        usage: cpu.currentLoad.toFixed(2) + " %"
+        usage: parseFloat(cpu.currentLoad.toFixed(2)),
+        unit: "%"
       },
       ram: {
-        total: (mem.total / 1024 / 1024 / 1024).toFixed(2) + " GB",
-        used: (mem.active / 1024 / 1024 / 1024).toFixed(2) + " GB",
-        free: (mem.available / 1024 / 1024 / 1024).toFixed(2) + " GB",
-        usage: ((mem.active / mem.total) * 100).toFixed(2) + " %"
+        total: parseFloat((mem.total / 1024 / 1024 / 1024).toFixed(2)),
+        used: parseFloat((mem.active / 1024 / 1024 / 1024).toFixed(2)),
+        free: parseFloat((mem.available / 1024 / 1024 / 1024).toFixed(2)),
+        usage: parseFloat(((mem.active / mem.total) * 100).toFixed(2)),
+        unit: {
+          size: "GB",
+          usage: "%"
+        }
       },
       disks: realDisks.map(d => ({
         fs: d.fs,
         mount: d.mount,
-        used: (d.used / 1024 / 1024 / 1024).toFixed(2) + " GB",
-        size: (d.size / 1024 / 1024 / 1024).toFixed(2) + " GB",
-        usage: ((d.used / d.size) * 100).toFixed(2) + " %"
+        used: parseFloat((d.used / 1024 / 1024 / 1024).toFixed(2)),
+        size: parseFloat((d.size / 1024 / 1024 / 1024).toFixed(2)),
+        usage: parseFloat(((d.used / d.size) * 100).toFixed(2)),
+        unit: {
+          size: "GB",
+          usage: "%"
+        }
       }))
     });
   } catch (err) {
